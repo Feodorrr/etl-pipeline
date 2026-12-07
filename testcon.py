@@ -2,7 +2,7 @@ import psycopg
 import os
 from dotenv import load_dotenv
 load_dotenv()
-
+from connect import get_connection
 import pandas as pd
 import scipy as sp
 
@@ -10,12 +10,7 @@ import scipy as sp
 
 
 
-connection = psycopg.connect(host=os.environ["DB_HOST"],
-        port=int(os.environ["DB_PORT"]),
-        dbname=os.environ["DB_NAME"],
-        user=os.environ["DB_USER"],
-        password=int(os.environ["DB_PASSWORD"])
-                             )
+connection = get_connection()
 print('Подключено')
 
 cursor = connection.cursor()
